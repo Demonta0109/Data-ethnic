@@ -1,16 +1,16 @@
 table,column,business_meaning,data_type,unit_or_format,allowed_values_or_range,nullable_Y_N,example_value,personal_data_Y_N,classification,owner,source_system
-stg_orders,order_id,,,,,,,,,,
-stg_orders,customer_id,,,,,,,,,,
-stg_orders,order_date,,,,,,,,,,
-stg_orders,status,,,,,,,,,,
-stg_orders,channel,,,,,,,,,,
-stg_orders,shipping_country,,,,,,,,,,
-stg_orders,total_amount_eur,,,,,,,,,,
-stg_payments,payment_id,,,,,,,,,,
-stg_payments,order_id,,,,,,,,,,
-stg_payments,payment_date,,,,,,,,,,
-stg_payments,method,,,,,,,,,,
-stg_payments,amount,,,,,,,,,,
-stg_payments,currency,,,,,,,,,,
-stg_payments,card_last4,,,,,,,,,,
-stg_payments,payment_status,,,,,,,,,,
+stg_orders,order_id,Identifier of the order,integer,Whole number,Unique positive integer,N,5001,N,Internal,Head of Sales,raw.orders
+stg_orders,customer_id,Identifier of the customer,integer,Whole number,Existing customer_id in stg_customers,N,1042,N,Internal,Head of Sales,raw.orders
+stg_orders,order_date,Date the order was placed,date,YYYY-MM-DD,Valid date; not in the future,Y,2026-11-02,N,Internal,Head of Sales,raw.orders
+stg_orders,status,Current lifecycle status of the order,varchar,Lower case text,pending | shipped | delivered | cancelled | returned,N,delivered,N,Internal,Head of Sales,raw.orders
+stg_orders,channel,Sales channel through which the order was placed,varchar,Text,"Free text (e.g. web, mobile app, store); list to confirm",N,web,N,Internal,Head of Sales,raw.orders
+stg_orders,shipping_country,Destination country of the order,varchar,Text as recorded in the source,Country name or code; list to confirm,N,FR,N,Internal,Head of Sales,raw.orders
+stg_orders,total_amount_eur,"Total order amount in euros, VAT and shipping included, before refunds.",decimal,EUR with 2 decimals,>= 0,N,120.00,N,Internal,Head of Sales,raw.orders
+stg_payments,payment_id,Identifier of the payment event,integer,Whole number,Unique positive integer,N,9001,N,Restricted,CFO / Head of Finance,raw.payments
+stg_payments,order_id,Identifier of the order the payment relates to,integer,Whole number,Existing order_id in stg_orders,N,5001,N,Restricted,CFO / Head of Finance,raw.payments
+stg_payments,payment_date,Date of the payment event,date,YYYY-MM-DD,Valid date; not before the order date,Y,2026-11-02,N,Restricted,CFO / Head of Finance,raw.payments
+stg_payments,method,Payment method used,varchar,Text,"card | PayPal | bank transfer (to confirm in the data)",N,card,N,Restricted,CFO / Head of Finance,raw.payments
+stg_payments,amount,Amount of the payment event,decimal,EUR with 2 decimals today. Cents after the switch,>= 0,N,120.00,N,Restricted,CFO / Head of Finance,raw.payments
+stg_payments,currency,Currency of the payment amount,varchar,ISO 4217 code,EUR (others to confirm),N,EUR,N,Restricted,CFO / Head of Finance,raw.payments
+stg_payments,card_last4,Last four digits of the card used,varchar,4 digits,0000-9999,Y,4242,Y,Restricted,CFO / Head of Finance,raw.payments
+stg_payments,payment_status,Status of the payment event,varchar,Lower case text,captured | refunded,N,captured,N,Restricted,CFO / Head of Finance,raw.payments
