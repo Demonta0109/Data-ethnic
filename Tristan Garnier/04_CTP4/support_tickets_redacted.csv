@@ -419,5 +419,3 @@ ticket_id,customer_id,created_at,channel,subject,message,agent_notes
 30418,10708,2026-08-25T12:45,phone,Wrong size,"I want to return order 703021, wrong size.",
 30419,10601,2026-04-09T13:00,phone,Invoice request,"Hello, my order 700430 has not arrived. You can call me on <PHONE> any time. Thanks, <PERSON>","Called back, resolved."
 30420,11019,2026-07-30T16:10,chat,Refund request,"Hello, my order 702078 has not arrived. You can call me on <PHONE> any time. Thanks, <PERSON_OR_LOCATION>",
-30421,10423,2026-10-02T09:14,email,Delete my account,"Hello, I no longer want to use ShopFast. Please delete all my data. <PERSON>, <EMAIL>, <PHONE>",
-30422,10423,2026-06-11T17:40,chat,Change delivery address,"Hi, please deliver order to 14 rue <PERSON>, 69003 Lyon. <PERSON>","Customer born <BIRTH_DATE>, verified identity."
