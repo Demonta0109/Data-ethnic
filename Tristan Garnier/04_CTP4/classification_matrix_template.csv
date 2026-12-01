@@ -1,17 +1,17 @@
 table,column,personal_data_Y_N,category_identifier_contact_demographic_financial_freetext_none,classification_public_internal_confidential_restricted,why,who_may_see_it_in_clear,masking_rule_for_others
-customers,customer_id,,,,,,
-customers,first_name,,,,,,
-customers,last_name,,,,,,
-customers,email,,,,,,
-customers,phone,,,,,,
-customers,birth_date,,,,,,
-customers,address,,,,,,
-customers,city,,,,,,
-customers,postal_code,,,,,,
-customers,country,,,,,,
-customers,marketing_consent,,,,,,
-customers,loyalty_tier,,,,,,
-payments,card_last4,,,,,,
-payments,amount,,,,,,
-support_tickets,message,,,,,,
-support_tickets,agent_notes,,,,,,
+customers,customer_id,Y,identifier,confidential,"Indirect identifier: the join key that links one person across customers / orders / payments / tickets.","support_fr, analyst (join key), data custodian/admin","data_science: salted hash customer_pseudo_id; marketing: not exposed"
+customers,first_name,Y,identifier,confidential,"Direct identifier","support_fr, custodian","analyst: first initial only; others: hidden"
+customers,last_name,Y,identifier,confidential,"Direct identifier","support_fr, custodian","hidden for all other roles"
+customers,email,Y,contact,confidential,"Direct identifier + contact channel, a leak enables phishing and spam.","marketing (consented customers only, to send the campaign), custodian","analyst: c***@domain; support and data science: hidden"
+customers,phone,Y,contact,confidential,"Direct contact identifier","support_fr, custodian","others: hidden (or last 2 digits ** ** ** ** 53 if needed)"
+customers,birth_date,Y,demographic,confidential,"QUASI-IDENTIFIER: with postal code + sex/city it singles out most people","custodian","analyst: birth decade (1980s); data science: age band or decade; others: hidden"
+customers,address,Y,contact,confidential,"Locates the person physically","logistics/delivery process, support_fr, custodian","hidden for analytics, marketing and data science"
+customers,city,Y,demographic,confidential,"QUASI-IDENTIFIER: harmless alone, but can be combined with other data to identify individuals.","analyst, support_fr, custodian","data science and exports: generalise to region/department"
+customers,postal_code,Y,demographic,confidential,"QUASI-IDENTIFIER: the strongest location QI","support_fr, delivery, custodian","analyst and data science: department = first 2 digits (75***)"
+customers,country,Y,demographic,internal,"Personal data: low risk alone, but still a QI","all internal roles","none"
+customers,marketing_consent,Y,none,internal,"Not sensitive, but must be respected by every campaign view.","analyst, marketing, custodian, DPO","none"
+customers,loyalty_tier,Y,financial,internal,"Derived from spending behaviour. Low risk alone, but a QI in exports","analyst, marketing, data_science, support_fr","none"
+payments,card_last4,Y,financial,confidential,"Partial payment-card data linked to a customer","support, finance, custodian","show last 4 digits when needed; others: hidden (****)"
+payments,amount,Y,financial,internal,"Reveals spending of an identifiable customer at row level; harmless once aggregated.","analyst, finance, data_science, custodian","marketing/external: aggregates only"
+support_tickets,message,Y,freetext,restricted,"Free text written by the customer: can hide ANY PII (phone, IBAN, address, health, names of others) invisible to column-based controls.","support agents handling the ticket, custodian","others: Presidio-redacted version only (<PHONE_NUMBER>, <IBAN_CODE>, <PERSON>...)"
+support_tickets,agent_notes,Y,freetext,restricted,"Free text written by agents: may copy customer PII and add opinions/judgements about the person.","support agents + support supervisor, custodian","others: Presidio-redacted version only; never exported"
