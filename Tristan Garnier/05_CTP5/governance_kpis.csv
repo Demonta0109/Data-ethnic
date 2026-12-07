@@ -1,0 +1,8 @@
+kpi,definition_plain_words,formula_from_snapshots,target,owner_who_acts_when_red,value_W43,value_W48,status_RAG,action_if_red
+Ownership coverage,% of models with a named owner,models_with_owner / models_total,95%,CDO,28.6%,100.0%,GREEN,
+Documentation coverage,% of columns that have a description in the catalog,columns_documented / columns_total,80%,Data stewards,12.9%,87.1%,GREEN,
+PII protection,% of PII columns that analysts can only see masked,pii_columns_masked_for_analysts / pii_columns_total,100%,DPO,0.0%,100.0%,GREEN,
+Quality test pass rate,% of quality tests that pass on the last run,quality_tests_passing / quality_tests_total,95%,Data platform lead,75.0%,86.4%,AMBER,
+Timeliness,% of gold loads that were ready on time (07:00),gold_loads_on_time / gold_loads_total,98%,Data platform lead,60.0%,80.0%,RED,"Find why 1 of the 5 gold loads was late in W48 and add an alert when the payments file is not there at 06:00, so the team can rerun before 07:00. Owner: Data platform lead, by 18 Dec 2026"
+Access review,% of open access grants that were reviewed in the last 90 days,access_grants_reviewed_last_90d / open_access_grants,100%,CISO,14.3%,75.0%,RED,"Review the 2 grants that fell out of the 90 day window with their data owners, remove the ones nobody needs and plan a monthly review so it does not happen again. Owner: CISO, by 15 Dec 2026"
+DSAR on time,% of data subject requests (GDPR access or erasure) closed within the legal 30 days,dsar_closed_within_30d / dsar_received (n/a in a week with no request),100%,DPO,0.0%,100.0%,GREEN,
